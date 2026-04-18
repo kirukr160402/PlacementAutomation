@@ -1,0 +1,372 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Department.Master.cs" Inherits="Placement_Automation.DepartmentMaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Department Portal - Placement Automation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style type="text/css">
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f0f4f8;
+            min-height: 100vh;
+        }
+
+        /* App Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles - STATIC */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1a2b4c 0%, #0f1a2f 100%);
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.5em;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .sidebar-header p {
+            font-size: 0.9em;
+            opacity: 0.7;
+            color: #fff;
+        }
+
+        .coordinator-badge {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            margin: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .coordinator-badge .name {
+            font-size: 1.1em;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .coordinator-badge .role {
+            font-size: 0.85em;
+            opacity: 0.7;
+            color: #fff;
+        }
+
+        .coordinator-badge .department {
+            font-size: 0.9em;
+            margin-top: 8px;
+            padding: 4px 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 20px;
+            display: inline-block;
+            color: #fff;
+        }
+
+        /* Quick Actions Menu */
+        .quick-actions-menu {
+            padding: 20px 15px;
+            flex-grow: 1;
+        }
+
+        .menu-title {
+            text-transform: uppercase;
+            font-size: 0.8em;
+            letter-spacing: 1px;
+            opacity: 0.5;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            color: #fff;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 12px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 1em;
+            text-align: left;
+        }
+
+        .menu-item i {
+            font-size: 1.3em;
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            font-style: normal;
+        }
+
+        .menu-item:hover {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .menu-item.active {
+            background: linear-gradient(90deg, #1976d2, #2196f3);
+            color: white;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.3);
+        }
+
+        .menu-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin: 20px 0;
+        }
+
+        /* Logout button at bottom */
+        .sidebar-footer {
+            padding: 20px 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-top: auto;
+        }
+
+        .logout-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 12px;
+            color: #ff8a80;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            width: 100%;
+            border: none;
+            background: rgba(255, 138, 128, 0.1);
+            font-size: 1em;
+            text-align: left;
+        }
+
+        .logout-item i {
+            font-size: 1.3em;
+            margin-right: 12px;
+            width: 24px;
+            text-align: center;
+            font-style: normal;
+        }
+
+        .logout-item:hover {
+            background: #ff8a80;
+            color: #1a2b4c;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+            background: #f0f4f8;
+            min-height: 100vh;
+        }
+
+        /* Responsive Design */
+        @media screen and (max-width: 992px) {
+            .sidebar {
+                width: 80px;
+            }
+            
+            .sidebar-header h2, .sidebar-header p, .coordinator-badge, .menu-item span, .menu-title, .logout-item span {
+                display: none;
+            }
+            
+            .menu-item, .logout-item {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .menu-item i, .logout-item i {
+                margin-right: 0;
+                font-size: 1.5em;
+            }
+            
+            .main-content {
+                margin-left: 80px;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 15px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+    
+    <!-- ContentPlaceHolder for page-specific styles -->
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="app-container">
+            <!-- STATIC SIDEBAR - WITH COMPLETE DASHBOARD BUTTONS -->
+            <div class="sidebar">
+                <div class="sidebar-header">
+                    <h2>🎓 Placement</h2>
+                    <p>Department Portal</p>
+                </div>
+                
+                <div class="coordinator-badge">
+                    <span class="name"><asp:Label ID="lblDeptName" runat="server" Text="Coordinator" /></span>
+                    <span class="role">Department Coordinator</span>
+                    <span class="department"><asp:Label ID="lblDept" runat="server" /></span>
+                </div>
+
+                <div class="quick-actions-menu">
+                    <div class="menu-title">Quick Actions</div>
+                    
+                    <asp:Button ID="btnDashboard" runat="server" 
+                        CssClass="menu-item" 
+                        OnClick="btnDashboard_Click"
+                        Text="🏠 Dashboard" />
+                        
+                     <asp:Button ID="btnAddUser" runat="server"
+                     CssClass="menu-item" Text="👥 AddUser" onclick="btnAddUser_Click" />
+                    
+                    <asp:Button ID="btnAddStudent" runat="server" 
+                        CssClass="menu-item" 
+                        OnClick="btnAddStudent_Click"
+                        Text="➕ Add Student" />
+                    
+                    <asp:Button ID="btnEditStudent" runat="server" 
+                        CssClass="menu-item" 
+                        OnClick="btnEditStudent_Click"
+                        Text="✏️ Edit Student" />
+                    
+                    <asp:Button ID="btnCheckStatus" runat="server" 
+                        CssClass="menu-item" 
+                        OnClick="btnCheckStatus_Click"
+                        Text="📊 Check Status" />
+                    
+                    <asp:Button ID="btnUploadResume" runat="server" 
+                        CssClass="menu-item" 
+                        OnClick="btnUploadResume_Click"
+                        Text="📄 Upload Resume" />
+                </div>
+
+                <!-- Logout at Bottom -->
+                <div class="sidebar-footer">
+                    <asp:Button ID="btnLogout" runat="server" 
+                        CssClass="logout-item" 
+                        OnClick="btnLogout_Click"
+                        Text="🚪 Logout" />
+                </div>
+            </div>
+
+            <!-- Main Content Area - Child page content goes here -->
+            <div class="main-content">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+    </form>
+    
+    <script type="text/javascript">
+        // Highlight active menu item based on current page
+        function setActiveMenuItem() {
+            var menuItems = document.querySelectorAll('.menu-item');
+            var currentPage = window.location.pathname.split('/').pop().toLowerCase();
+            
+            // Remove active class from all menu items
+            for (var i = 0; i < menuItems.length; i++) {
+                menuItems[i].classList.remove('active');
+            }
+            
+            // Set active class based on current page
+            for (var i = 0; i < menuItems.length; i++) {
+                var buttonText = menuItems[i].textContent || menuItems[i].innerText;
+                
+                if (currentPage.indexOf('departmentdashboard') >= 0 && buttonText.indexOf('Dashboard') >= 0) {
+                    menuItems[i].classList.add('active');
+                    break;
+                }
+                else if (currentPage.indexOf('addstudent') >= 0 && buttonText.indexOf('Add Student') >= 0) {
+                    menuItems[i].classList.add('active');
+                    break;
+                }
+                else if (currentPage.indexOf('editstudent') >= 0 && buttonText.indexOf('Edit Student') >= 0) {
+                    menuItems[i].classList.add('active');
+                    break;
+                }
+                else if ((currentPage.indexOf('checkstatus') >= 0 || currentPage.indexOf('check-status') >= 0) && buttonText.indexOf('Check Status') >= 0) {
+                    menuItems[i].classList.add('active');
+                    break;
+                }
+                else if (currentPage.indexOf('viewdrives') >= 0 && buttonText.indexOf('View Drives') >= 0) {
+                    menuItems[i].classList.add('active');
+                    break;
+                }
+                else if (currentPage.indexOf('uploadresume') >= 0 && buttonText.indexOf('Upload Resume') >= 0) {
+                    menuItems[i].classList.add('active');
+                    break;
+                }
+            }
+        }
+
+        // Run on page load
+        window.onload = function() {
+            setActiveMenuItem();
+        };
+    </script>
+</body>
+</html>
